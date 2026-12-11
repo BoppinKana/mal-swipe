@@ -5,26 +5,28 @@ import { useCallback, useEffect, useState } from 'react';
  * can be finished across several sittings.
  *   decisions: { [animeId]: 'keep' | 'nope' }
  *   history:   animeIds in the order they were decided (for undo)
+ *   meta:      any extra data the caller wants saved alongside (e.g. chosen genres)
+ * `namespace` keeps separate sets of decisions per feature (cleanup vs. picking).
  */
-export function useDecisions(username) {
-  const key = username ? `malswipe:${username.toLowerCase()}` : null;
+export function useDecisions(username, namespace = '') {
+  const key = username ? `malswipe:${namespace ? namespace + ':' : ''}${username.toLowerCase()}` : null;
   // `key` records which user the state belongs to, so we never save one user's
   // (or the empty initial) state under another user's key.
-  const [state, setState] = useState({ key: null, decisions: {}, history: [] });
+  const [state, setState] = useState({ key: null, decisions: {}, history: [], meta: null });
 
   // Load saved progress when the user changes.
   useEffect(() => {
     if (!key) return;
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(key)); } catch { /* unavailable or corrupt */ }
-    setState({ key, decisions: saved?.decisions || {}, history: saved?.history || [] });
+    setState({ key, decisions: saved?.decisions || {}, history: saved?.history || [], meta: saved?.meta ?? null });
   }, [key]);
 
   // Save on every change.
   useEffect(() => {
     if (!key || state.key !== key) return;
-    const { decisions, history } = state;
-    try { localStorage.setItem(key, JSON.stringify({ decisions, history })); } catch { /* unavailable */ }
+    const { decisions, history, meta } = state;
+    try { localStorage.setItem(key, JSON.stringify(meta == null ? { decisions, history } : { decisions, history, meta })); } catch { /* unavailable */ }
   }, [key, state]);
 
   const decide = useCallback((id, choice) => setState(s => ({
@@ -54,5 +56,10 @@ export function useDecisions(username) {
 
   const reset = useCallback(() => setState(s => ({ ...s, decisions: {}, history: [] })), []);
 
-  return { decisions: state.decisions, history: state.history, ready: state.key === key, decide, undo, toggle, forget, reset };
+  const setMeta = useCallback((meta) => setState(s => ({ ...s, meta })), []);
+
+  return {
+    decisions: state.decisions, history: state.history, meta: state.meta, ready: state.key === key,
+    decide, undo, toggle, forget, reset, setMeta,
+  };
 }

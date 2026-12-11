@@ -35,3 +35,28 @@ export const englishTitle = (a) => {
   const en = a.alternative_titles?.en;
   return en && en !== a.title ? en : '';
 };
+
+/** All genre names of an anime. */
+export const genreNames = (a) => (a.genres || []).map(g => g.name);
+
+/** Does the anime have any (or, with matchAll, every) one of the given genres? No genres = everything. */
+export function matchesGenres(a, genres, matchAll) {
+  if (!genres?.length) return true;
+  const has = new Set(genreNames(a));
+  return matchAll ? genres.every(g => has.has(g)) : genres.some(g => has.has(g));
+}
+
+/** A few sentences of the synopsis, cut at a sentence or word boundary. */
+export function shortSynopsis(text, max = 240) {
+  if (!text) return '';
+  const clean = text
+    .replace(/\s*\[Written by MAL Rewrite\]\s*$/i, '')
+    .replace(/\s*\((Source|Sources):[^)]*\)\s*$/i, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max);
+  const sentence = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  if (sentence > max * 0.5) return cut.slice(0, sentence + 1);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:\s]+$/, '') + '…';
+}

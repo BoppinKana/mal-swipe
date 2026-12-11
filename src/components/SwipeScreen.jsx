@@ -1,8 +1,25 @@
 import { useEffect, useRef } from 'react';
 import SwipeCard from './SwipeCard.jsx';
 import { logoutUrl } from '../api.js';
+import { TitleToggle } from './Title.jsx';
 
-export default function SwipeScreen({ user, items, decisions, history, onDecide, onUndo, onReview }) {
+const CLEANUP_TEXT = {
+  keepStamp: 'KEEP', nopeStamp: 'NOPE', keep: 'Keep', nope: 'Discard',
+  review: 'Review', results: 'See results',
+  done: n => `You've sorted all ${n} anime.`,
+  empty: 'Your Plan to Watch list is empty.',
+  hint: 'Drag the card, use the buttons, or ← / → keys. Tap a card for its synopsis.',
+};
+
+/**
+ * Card stack + controls. Used by both modes; `text` overrides the wording (see CLEANUP_TEXT),
+ * `blurb` shows a short synopsis on each card, `highlight` marks genres on the cards.
+ */
+export default function SwipeScreen({
+  user, items, decisions, history, onDecide, onUndo, onReview, onMenu,
+  text: textOverrides, blurb = false, highlight, subtitle,
+}) {
+  const text = { ...CLEANUP_TEXT, ...textOverrides };
   const topCard = useRef(null);
   const remaining = items.filter(a => !decisions[a.id]);
   const visible = remaining.slice(0, 3);
@@ -32,19 +49,22 @@ export default function SwipeScreen({ user, items, decisions, history, onDecide,
           <div className="bar"><div style={{ width: `${items.length ? (doneCount / items.length) * 100 : 0}%` }} /></div>
         </div>
         <div className="top-actions">
-          <button className="link" onClick={onReview}>Review</button>
+          {onMenu && <button className="link" onClick={onMenu}>Menu</button>}
+          <button className="link" onClick={onReview}>{text.review}</button>
           <a className="link" href={logoutUrl}>Log out</a>
         </div>
       </header>
+      <div className="subbar">
+        <span className="subtitle muted small">{subtitle}</span>
+        <TitleToggle />
+      </div>
 
       <div className="deck">
         {visible.length === 0 ? (
           <div className="empty">
             <h2>All done!</h2>
-            <p className="muted">
-              {items.length ? `You've sorted all ${items.length} anime.` : 'Your Plan to Watch list is empty.'}
-            </p>
-            {items.length > 0 && <button className="btn btn-primary" onClick={onReview}>See results</button>}
+            <p className="muted">{items.length ? text.done(items.length) : text.empty}</p>
+            {items.length > 0 && <button className="btn btn-primary" onClick={onReview}>{text.results}</button>}
           </div>
         ) : (
           // Render back-to-front so the top card is last in the DOM.
@@ -55,20 +75,23 @@ export default function SwipeScreen({ user, items, decisions, history, onDecide,
               anime={anime}
               depth={i}
               onDecide={onDecide}
+              labels={{ keep: text.keepStamp, nope: text.nopeStamp }}
+              blurb={blurb}
+              highlight={highlight}
             />
           )).reverse()
         )}
       </div>
 
       <div className="controls">
-        <button className="round nope" title="Discard (←)" aria-label="Discard"
+        <button className="round nope" title={`${text.nope} (←)`} aria-label={text.nope}
           disabled={!visible.length} onClick={() => topCard.current?.swipe('left')}>✕</button>
         <button className="round undo" title="Undo (Backspace)" aria-label="Undo"
           disabled={!history.length} onClick={onUndo}>↶</button>
-        <button className="round keep" title="Keep (→)" aria-label="Keep"
+        <button className="round keep" title={`${text.keep} (→)`} aria-label={text.keep}
           disabled={!visible.length} onClick={() => topCard.current?.swipe('right')}>♥</button>
       </div>
-      <p className="hint muted">Drag the card, use the buttons, or ← / → keys. Tap a card for its synopsis.</p>
+      <p className="hint muted">{text.hint}</p>
     </section>
   );
 }

@@ -7,7 +7,7 @@ export default function Login({ error, onGuest }) {
     <section className="screen">
       <div className="login-box">
         <h1>MAL <span className="accent">Swipe</span></h1>
-        <p className="muted">Clear out your Plan to Watch list. Swipe right to keep, left to discard.</p>
+        <p className="muted">Swipe through your Plan to Watch list: find your next watch by genre, or clear out what you no longer want.</p>
         <a className="btn btn-primary" href={loginUrl}>Log in with MyAnimeList</a>
         <div className="divider"><span>or browse a public list (read-only)</span></div>
         <form className="guest-form" onSubmit={e => { e.preventDefault(); if (name.trim()) onGuest(name.trim()); }}>

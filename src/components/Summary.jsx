@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { applyChanges, poster } from '../api.js';
+import Title, { TitleToggle, useDisplayTitle } from './Title.jsx';
 
 export default function Summary({ user, items, decisions, canEdit, onToggle, onBack, onReset, onApplied, toast }) {
+  const displayTitle = useDisplayTitle();
   const [mode, setMode] = useState('delete');
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
@@ -31,7 +33,7 @@ export default function Summary({ user, items, decisions, canEdit, onToggle, onB
 
   async function copyDiscards() {
     try {
-      await navigator.clipboard.writeText(nope.map(a => a.title).join('\n'));
+      await navigator.clipboard.writeText(nope.map(displayTitle).join('\n'));
       toast('Discard list copied.');
     } catch {
       toast('Could not access the clipboard.');
@@ -51,7 +53,10 @@ export default function Summary({ user, items, decisions, canEdit, onToggle, onB
   return (
     <section className="screen summary-screen">
       <div className="summary">
-        <h2>Results</h2>
+        <div className="results-head">
+          <h2>Results</h2>
+          <TitleToggle />
+        </div>
         <p className="muted">
           {keep.length} kept · {nope.length} discarded{undecided ? ` · ${undecided} not sorted yet` : ''}
         </p>
@@ -60,7 +65,7 @@ export default function Summary({ user, items, decisions, canEdit, onToggle, onB
           <Column title="Keep" className="keep-text" list={keep} onToggle={onToggle} />
           <Column title="Discard" className="nope-text" list={nope} onToggle={onToggle} />
         </div>
-        <p className="muted small">Click an item to move it to the other column.</p>
+        <p className="muted small">Click an item to move it to the other column. Click a shortened title to see it in full.</p>
 
         {canEdit ? (
           <div className="apply">
@@ -99,7 +104,7 @@ function Column({ title, className, list, onToggle }) {
         {list.map(a => (
           <li key={a.id} onClick={() => onToggle(a.id)} title="Move to the other column">
             <img src={poster(a)} alt="" loading="lazy" />
-            <span>{a.title}</span>
+            <Title anime={a} />
           </li>
         ))}
         {!list.length && <li className="muted small">Nothing here yet.</li>}

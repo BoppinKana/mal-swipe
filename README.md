@@ -31,6 +31,18 @@ your MAL app settings to `<BASE_URL>/auth/callback`.
 
 ## Using it
 
+After loading your list, pick a mode:
+
+Use the **JP / EN** switch (on the swipe and results screens) to show Japanese or English titles; English
+falls back to the Japanese title when MAL has none. Long titles are shortened with "..." — click one to see it in full.
+
+### Find my next watch
+- Choose one or more genres (match **any** or **all** of them). Counts show how many anime on your list have each genre.
+- Swipe through every matching anime: right = want to watch, left = skip. Each card shows a short synopsis; tap for the full one.
+- The **Shortlist** shows everything you swiped right on, with covers and names (click one to open it on MAL, ✕ to remove it).
+- Nothing is changed on MAL in this mode. Picking the same genres again resumes; picking different genres starts a fresh shortlist.
+
+### Clean up my list
 - **Drag** a card, press **← / →**, or use the buttons. **Backspace** (or the ↶ button) undoes.
 - **Tap** a card to read its synopsis.
 - Progress is saved in your browser, so you can stop and come back later.
@@ -45,4 +57,8 @@ your MAL app settings to `<BASE_URL>/auth/callback`.
 - `src/components/SwipeCard.jsx` — draggable card + swipe physics
 - `src/components/SwipeScreen.jsx` — card stack, buttons, keyboard shortcuts
 - `src/components/Summary.jsx` — results, apply to MAL, export
-- `src/useDecisions.js` — keep/discard state, undo, saved to localStorage
+- `src/components/Home.jsx` — mode picker
+- `src/components/GenrePicker.jsx` — genre selection for "find my next watch"
+- `src/components/PickResults.jsx` — shortlist grid
+- `src/components/Title.jsx` — JP/EN title setting and click-to-expand titles
+- `src/useDecisions.js` — keep/discard state, undo, saved to localStorage (one set per mode)
