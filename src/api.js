@@ -26,7 +26,8 @@ export const applyChanges = (ids, mode) =>
     body: JSON.stringify({ ids, mode }),
   });
 
-export const logoutUrl = '/auth/logout';
+/** Log out without leaving the page. */
+export const logout = () => request('/api/logout', { method: 'POST' });
 export const loginUrl = '/auth/login';
 
 // ---- display helpers ----

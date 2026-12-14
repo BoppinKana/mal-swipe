@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
+import { playSfx } from '../audio.js';
+import SoundControls from './SoundControls.jsx';
 import SwipeCard from './SwipeCard.jsx';
-import { logoutUrl } from '../api.js';
 import { TitleToggle } from './Title.jsx';
 import ThemeToggle from './Theme.jsx';
 
@@ -17,7 +18,7 @@ const CLEANUP_TEXT = {
  * `blurb` shows a short synopsis on each card, `highlight` marks genres on the cards.
  */
 export default function SwipeScreen({
-  user, items, decisions, history, onDecide, onUndo, onReview, onMenu,
+  user, items, decisions, history, onDecide, onUndo, onReview, onMenu, onLogout,
   text: textOverrides, blurb = false, highlight, subtitle,
 }) {
   const text = { ...CLEANUP_TEXT, ...textOverrides };
@@ -26,6 +27,14 @@ export default function SwipeScreen({
   const visible = remaining.slice(0, 3);
   const doneCount = items.length - remaining.length;
   const keptCount = items.filter(a => decisions[a.id] === 'keep').length;
+
+  // A little pop each time a new anime comes to the top of the deck, including the first one.
+  const topId = visible[0]?.id;
+  const prevTop = useRef(null);
+  useEffect(() => {
+    if (topId != null && topId !== prevTop.current) playSfx('pop');
+    prevTop.current = topId;
+  }, [topId]);
 
   // Keyboard: ← discard, → keep, Backspace/Z undo.
   useEffect(() => {
@@ -42,9 +51,12 @@ export default function SwipeScreen({
   return (
     <section className="screen swipe-screen">
       <header className="topbar">
-        <div className="who">
-          {user.picture && <img src={user.picture} alt="" />}
-          <span>{user.name}</span>
+        <div className="nav-left">
+          <div className="who">
+            {user.picture && <img src={user.picture} alt="" />}
+            <span>{user.name}</span>
+          </div>
+          <SoundControls />
         </div>
         <div className="progress">
           {doneCount} / {items.length}
@@ -56,7 +68,7 @@ export default function SwipeScreen({
           </button>
           <span className="nav-sep" />
           {onMenu && <button className="link" onClick={onMenu}>Menu</button>}
-          <a className="link" href={logoutUrl}>Log out</a>
+          <button className="link" onClick={onLogout}>Log out</button>
           <ThemeToggle />
         </div>
       </header>

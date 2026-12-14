@@ -35,6 +35,12 @@ After loading your list, pick a mode:
 
 Use the **JP / EN** switch (on the swipe and results screens) to show Japanese or English titles; English
 falls back to the Japanese title when MAL has none. Long titles are shortened with "..." — click one to see it in full.
+**Music:** pick a background song from the ♪ dropdown (top bar), hover the speaker icon next to it to open the volume slider (click the icon to mute).
+Songs loop seamlessly. Add your own by dropping audio files into `public/music/` (they appear in the dropdown
+automatically; run `npm run build` again for the production server). Browsers only allow sound after your first
+click or key press, so the music starts then. A pop sound plays each time a new anime comes up while swiping
+(`public/sounds/Bubble_Pop.wav`). It isn't affected by the volume slider, so you hear it even with quiet music; muting turns it off.
+
 The ☀ / ☾ button switches between light and dark mode (it starts with your system setting and remembers your choice).
 
 ### Find my next watch
@@ -62,6 +68,8 @@ The ☀ / ☾ button switches between light and dark mode (it starts with your s
 - `src/components/Home.jsx` — mode picker
 - `src/components/GenrePicker.jsx` — genre selection for "find my next watch"
 - `src/components/PickResults.jsx` — shortlist grid
+- `src/audio.js` — background music (seamless loops) and sound effects
+- `src/components/SoundControls.jsx` — song picker + volume/mute
 - `src/components/Theme.jsx` — light/dark mode toggle
 - `src/components/Title.jsx` — JP/EN title setting and click-to-expand titles
 - `src/useDecisions.js` — keep/discard state, undo, saved to localStorage (one set per mode)

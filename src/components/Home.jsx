@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { logoutUrl, poster } from '../api.js';
+import { poster } from '../api.js';
 
 const withPoster = items => items.filter(a => poster(a));
 
@@ -17,7 +17,7 @@ function CoverArt({ items, layout, fallback }) {
 }
 
 /** Mode picker shown after the list loads. `finished` = the anime "find my next watch" can suggest. */
-export default function Home({ user, items, finished, sorted, picked, onCleanup, onPick }) {
+export default function Home({ user, items, finished, sorted, picked, onCleanup, onPick, onLogout }) {
   // Fan: the three best-rated finished anime. Stack: the three most recently updated on the list.
   const fan = useMemo(
     () => withPoster(finished).sort((a, b) => (b.mean ?? 0) - (a.mean ?? 0)).slice(0, 3),
@@ -55,7 +55,7 @@ export default function Home({ user, items, finished, sorted, picked, onCleanup,
         </button>
 
         <div className="home-foot">
-          <a className="link" href={logoutUrl}>Log out</a>
+          <button className="link" onClick={onLogout}>Log out</button>
         </div>
       </div>
     </section>

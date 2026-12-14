@@ -102,7 +102,9 @@ async function readBody(req) {
   return raw ? JSON.parse(raw) : {};
 }
 
-const MIME = { '.json': 'application/json', '.webp': 'image/webp', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
+const MIME = { '.json': 'application/json', '.webp': 'image/webp', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon',
+  '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.m4a': 'audio/mp4', '.flac': 'audio/flac' };
+const AUDIO_EXT = new Set(['.mp3', '.ogg', '.wav', '.m4a', '.flac']);
 function serveStatic(req, res, pathname) {
   // Serves the production React build (npm run build). In dev, Vite serves the frontend instead.
   const dist = path.join(__dirname, 'dist');
@@ -110,7 +112,8 @@ function serveStatic(req, res, pathname) {
     res.writeHead(404, { 'Content-Type': 'text/plain' });
     return res.end('No build found. Use `npm run dev` and open http://localhost:5173, or run `npm run build` first.');
   }
-  let file = path.normalize(path.join(dist, pathname));
+  let file;
+  try { file = path.normalize(path.join(dist, decodeURIComponent(pathname))); } catch { file = dist; }
   if (!file.startsWith(dist)) { res.writeHead(403); return res.end(); }
   if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) file = path.join(dist, 'index.html');
   res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
@@ -150,6 +153,24 @@ const server = http.createServer(async (req, res) => {
     }
 
     // --- API ---
+    if (url.pathname === '/api/logout' && req.method === 'POST') {
+      // Used by the app so logging out doesn't reload the page (keeps the music playing).
+      sessions.delete(session.id);
+      return json(res, 200, { ok: true });
+    }
+    if (url.pathname === '/api/music') {
+      // Every audio file in the music folder (public/ in dev, the build in production).
+      const dir = [path.join(__dirname, 'public', 'music'), path.join(__dirname, 'dist', 'music')].find(d => fs.existsSync(d));
+      const files = dir ? fs.readdirSync(dir).filter(f => AUDIO_EXT.has(path.extname(f).toLowerCase())).sort() : [];
+      const songs = files.map(f => ({
+        file: '/music/' + encodeURIComponent(f),
+        name: f.replace(/\.[^.]+$/, '')            // extension
+          .replace(/\s*\(loop(ed)?\)\s*$/i, '')    // "(Looped)"
+          .replace(/(\d)_(\d\d)(?=_|$)/, '$1:$2')    // "2_23" -> "2:23"
+          .replace(/_/g, ' ').trim(),
+      }));
+      return json(res, 200, { songs });
+    }
     if (url.pathname === '/api/me') {
       return json(res, 200, { user: session.user || null });
     }

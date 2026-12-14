@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { getMe, getPlanToWatch, isFinished, matchesGenres } from './api.js';
+import { getMe, getPlanToWatch, isFinished, logout, matchesGenres } from './api.js';
 import { useDecisions } from './useDecisions.js';
 import Login from './components/Login.jsx';
 import SwipeScreen from './components/SwipeScreen.jsx';
@@ -8,6 +8,7 @@ import Home from './components/Home.jsx';
 import GenrePicker from './components/GenrePicker.jsx';
 import PickResults from './components/PickResults.jsx';
 import ThemeToggle from './components/Theme.jsx';
+import SoundControls from './components/SoundControls.jsx';
 
 const PICK_TEXT = {
   keepStamp: 'WATCH', nopeStamp: 'SKIP', keep: 'Want to watch', nope: 'Skip',
@@ -90,6 +91,20 @@ export default function App() {
       });
   }, [load]);
 
+  // Log out in place (no page reload), so the background music keeps playing.
+  async function onLogout() {
+    try {
+      await logout();
+    } catch (err) {
+      toast(err.message);
+      return;
+    }
+    setMe(null);
+    setList(null);
+    setError('');
+    setScreen('login');
+  }
+
   function onApplied(ids) {
     const done = new Set(ids);
     setList(l => ({ ...l, items: l.items.filter(a => !done.has(a.id)) }));
@@ -112,6 +127,7 @@ export default function App() {
   } else if (screen === 'home') {
     content = (
       <Home
+        onLogout={onLogout}
         user={user}
         items={list.items}
         finished={finishedItems}
@@ -134,6 +150,7 @@ export default function App() {
   } else if (screen === 'pick-swipe') {
     content = (
       <SwipeScreen
+        onLogout={onLogout}
         user={user}
         items={pickItems}
         decisions={pick.decisions}
@@ -166,6 +183,7 @@ export default function App() {
   } else if (screen === 'swipe') {
     content = (
       <SwipeScreen
+        onLogout={onLogout}
         user={user}
         items={list.items}
         decisions={decisions}
@@ -195,8 +213,13 @@ export default function App() {
   return (
     <>
       {content}
-      {/* Swipe screens have the toggle in their nav bar; everywhere else it floats top-right. */}
-      {screen !== 'swipe' && screen !== 'pick-swipe' && <ThemeToggle floating />}
+      {/* Swipe screens have these in their nav bar; everywhere else they float top-right. */}
+      {screen !== 'swipe' && screen !== 'pick-swipe' && (
+        <div className="float-controls">
+          <SoundControls />
+          <ThemeToggle />
+        </div>
+      )}
       {toastMsg && <div className="toast">{toastMsg}</div>}
     </>
   );

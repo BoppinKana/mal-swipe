@@ -7,7 +7,7 @@ const STORAGE_KEY = 'malswipe:theme';
 const current = () => document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
 
 /** Sun / moon button that switches between light and dark mode. */
-export default function ThemeToggle({ floating = false }) {
+export default function ThemeToggle() {
   const [theme, setTheme] = useState(current);
 
   useEffect(() => {
@@ -18,7 +18,7 @@ export default function ThemeToggle({ floating = false }) {
   const next = theme === 'dark' ? 'light' : 'dark';
   return (
     <button
-      className={`icon-btn ${floating ? 'theme-float' : ''}`}
+      className="icon-btn"
       onClick={() => setTheme(next)}
       title={`Switch to ${next} mode`}
       aria-label={`Switch to ${next} mode`}
