@@ -6,6 +6,8 @@ then apply the discards to MAL (remove from list, or mark as Dropped).
 React + Vite frontend, tiny zero-dependency Node backend (MAL's API needs OAuth and doesn't allow
 direct browser calls, so the server handles login and proxies requests).
 
+![MAL Swipe demo: swiping through anime cards](docs/mal%20swiper%20showcase.gif)
+
 ## Setup
 
 1. **Register an API client** at <https://myanimelist.net/apiconfig> → *Create ID*
@@ -34,7 +36,7 @@ your MAL app settings to `<BASE_URL>/auth/callback`.
 After loading your list, pick a mode:
 
 Use the **JP / EN** switch (on the swipe and results screens) to show Japanese or English titles; English
-falls back to the Japanese title when MAL has none. Long titles are shortened with "..." — click one to see it in full.
+falls back to the Japanese title when MAL has none. Long titles are shortened with "..." click one to see it in full.
 **Music:** pick a background song from the ♪ dropdown (top bar), hover the speaker icon next to it to open the volume slider (click the icon to mute).
 Songs loop seamlessly. Add your own by dropping audio files into `public/music/` (they appear in the dropdown
 automatically; run `npm run build` again for the production server). Browsers only allow sound after your first

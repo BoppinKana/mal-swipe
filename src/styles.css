@@ -163,7 +163,7 @@ body {
 .volume input[type="range"]:hover::-webkit-slider-thumb { transform: scale(1.25); }
 .volume input[type="range"]:hover::-moz-range-thumb { transform: scale(1.25); }
 @media (max-width: 480px) {
-  .float-controls { left: 16px; justify-content: flex-end; }
+  .float-controls { left: 70px; justify-content: flex-end; }
   .song-select select { max-width: 120px; }
   .volume:hover input[type="range"], .volume:focus-within input[type="range"] { width: 64px; }
 }
@@ -205,8 +205,15 @@ body {
 .topbar .progress { grid-area: progress; }
 .top-actions { grid-area: actions; }
 .who { display: flex; align-items: center; gap: 10px; font-weight: 600; min-width: 0; }
-.who img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex: none; }
-.who span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; }
+.who span { font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Milim icon: first thing in the nav bar, or pinned top-left on screens without one. */
+.site-icon {
+  width: 42px; height: 42px; flex: none; display: block; border-radius: 50%;
+  filter: drop-shadow(0 2px 6px var(--shadow)); user-select: none; -webkit-user-select: none;
+}
+.site-icon-float { position: fixed; top: 12px; left: 16px; z-index: 50; }
 .progress { font-size: 12px; color: var(--muted); text-align: center; }
 .bar { height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; margin-top: 4px; }
 .bar > div { height: 100%; background: var(--accent); transition: width .25s; }
@@ -231,11 +238,14 @@ body {
 /* Phones: user + actions, then music, then progress. */
 @media (max-width: 680px) {
   .topbar {
-    grid-template-areas: "who actions" "sound sound" "progress progress";
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "icon who actions" "sound sound sound" "progress progress progress";
     row-gap: 10px; column-gap: 12px; padding: 10px 16px;
   }
   .nav-left { display: contents; }
+  .topbar .site-icon { grid-area: icon; width: 36px; height: 36px; }
   .topbar .who { grid-area: who; }
+  .topbar .who span { font-size: 16px; }
   .topbar .sound { grid-area: sound; }
   .topbar .song-select { flex: 1; min-width: 0; }
   .topbar .song-select select { max-width: none; width: 100%; }
@@ -252,7 +262,7 @@ body {
 .card {
   position: absolute; inset: 0; border-radius: var(--radius); overflow: hidden;
   background: var(--panel-2) center / cover no-repeat;
-  box-shadow: 0 18px 40px var(--shadow);
+  box-shadow: 0 10px 24px var(--shadow);
   user-select: none; -webkit-user-select: none; touch-action: pan-y;
   transition: transform .28s ease, opacity .28s ease;
   will-change: transform;
@@ -294,7 +304,8 @@ body {
 }
 .empty h2, .empty p { margin: 0; }
 
-.controls { display: flex; gap: 22px; align-items: center; }
+/* Sits above the card layer and a little further down, so the cards' shadow never covers the buttons. */
+.controls { display: flex; gap: 22px; align-items: center; position: relative; z-index: 1; margin-top: 12px; }
 .round {
   width: 64px; height: 64px; border-radius: 50%; border: 2px solid; background: var(--panel);
   font-size: 26px; cursor: pointer;

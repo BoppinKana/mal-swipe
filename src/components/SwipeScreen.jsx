@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { playSfx } from '../audio.js';
 import SoundControls from './SoundControls.jsx';
+import SiteIcon from './SiteIcon.jsx';
 import SwipeCard from './SwipeCard.jsx';
 import { TitleToggle } from './Title.jsx';
 import ThemeToggle from './Theme.jsx';
@@ -52,6 +53,7 @@ export default function SwipeScreen({
     <section className="screen swipe-screen">
       <header className="topbar">
         <div className="nav-left">
+          <SiteIcon />
           <div className="who">
             {user.picture && <img src={user.picture} alt="" />}
             <span>{user.name}</span>

@@ -9,6 +9,7 @@ import GenrePicker from './components/GenrePicker.jsx';
 import PickResults from './components/PickResults.jsx';
 import ThemeToggle from './components/Theme.jsx';
 import SoundControls from './components/SoundControls.jsx';
+import SiteIcon from './components/SiteIcon.jsx';
 
 const PICK_TEXT = {
   keepStamp: 'WATCH', nopeStamp: 'SKIP', keep: 'Want to watch', nope: 'Skip',
@@ -214,6 +215,7 @@ export default function App() {
     <>
       {content}
       {/* Swipe screens have these in their nav bar; everywhere else they float top-right. */}
+      {screen !== 'swipe' && screen !== 'pick-swipe' && <SiteIcon floating />}
       {screen !== 'swipe' && screen !== 'pick-swipe' && (
         <div className="float-controls">
           <SoundControls />
