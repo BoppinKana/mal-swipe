@@ -1,7 +1,31 @@
-import { logoutUrl } from '../api.js';
+import { useMemo } from 'react';
+import { logoutUrl, poster } from '../api.js';
 
-/** Mode picker shown after the list loads. */
-export default function Home({ user, count, sorted, picked, onCleanup, onPick }) {
+const withPoster = items => items.filter(a => poster(a));
+
+/**
+ * Three covers from the user's list: fanned out like a hand of cards ("fan") or a small stacked deck ("stack").
+ * Falls back to the emoji when the list has no cover art.
+ */
+function CoverArt({ items, layout, fallback }) {
+  if (!items.length) return <span className="mode-icon">{fallback}</span>;
+  return (
+    <span className={`mode-art ${layout}`} aria-hidden="true">
+      {items.map(a => <img key={a.id} src={a.main_picture?.medium || poster(a)} alt="" loading="lazy" draggable="false" />)}
+    </span>
+  );
+}
+
+/** Mode picker shown after the list loads. `finished` = the anime "find my next watch" can suggest. */
+export default function Home({ user, items, finished, sorted, picked, onCleanup, onPick }) {
+  // Fan: the three best-rated finished anime. Stack: the three most recently updated on the list.
+  const fan = useMemo(
+    () => withPoster(finished).sort((a, b) => (b.mean ?? 0) - (a.mean ?? 0)).slice(0, 3),
+    [finished],
+  );
+  const stack = useMemo(() => withPoster(items).slice(0, 3).reverse(), [items]);
+  const count = items.length;
+
   return (
     <section className="screen">
       <div className="home">
@@ -13,7 +37,7 @@ export default function Home({ user, count, sorted, picked, onCleanup, onPick })
         <p className="muted">{count} anime on your Plan to Watch list. What do you want to do?</p>
 
         <button className="mode-card" onClick={onPick}>
-          <span className="mode-icon">🎯</span>
+          <CoverArt items={fan.length === 3 ? [fan[1], fan[2], fan[0]] : fan} layout="fan" fallback="🎯" />
           <span className="mode-text">
             <strong>Find my next watch</strong>
             <span className="muted small">Choose genres, swipe through matching anime, and get a shortlist.</span>
@@ -22,7 +46,7 @@ export default function Home({ user, count, sorted, picked, onCleanup, onPick })
         </button>
 
         <button className="mode-card" onClick={onCleanup}>
-          <span className="mode-icon">🧹</span>
+          <CoverArt items={stack} layout="stack" fallback="🧹" />
           <span className="mode-text">
             <strong>Clean up my list</strong>
             <span className="muted small">Swipe to keep or discard, then apply the discards on MyAnimeList.</span>
@@ -30,7 +54,9 @@ export default function Home({ user, count, sorted, picked, onCleanup, onPick })
           </span>
         </button>
 
-        <a className="link" href={logoutUrl}>Log out</a>
+        <div className="home-foot">
+          <a className="link" href={logoutUrl}>Log out</a>
+        </div>
       </div>
     </section>
   );

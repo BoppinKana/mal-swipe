@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { genreNames, matchesGenres } from '../api.js';
 
 /** Choose which genres to look through. `initial` is the last selection ({ genres, matchAll }). */
-export default function GenrePicker({ items, initial, onStart, onMenu }) {
+export default function GenrePicker({ items, hiddenCount = 0, initial, onStart, onMenu }) {
   const [genres, setGenres] = useState(initial?.genres || []);
   const [matchAll, setMatchAll] = useState(!!initial?.matchAll);
 
@@ -28,6 +28,11 @@ export default function GenrePicker({ items, initial, onStart, onMenu }) {
           <button className="link" onClick={onMenu}>Menu</button>
         </div>
         <p className="muted">Pick one or more genres. You'll swipe through every anime on your Plan to Watch list that fits.</p>
+        {hiddenCount > 0 && (
+          <p className="muted small">
+            Only anime that have finished airing are included ({hiddenCount} still airing or not yet aired are hidden).
+          </p>
+        )}
 
         <div className="match-mode" role="radiogroup" aria-label="Match mode">
           <button role="radio" aria-checked={!matchAll} className={!matchAll ? 'on' : ''} onClick={() => setMatchAll(false)}>

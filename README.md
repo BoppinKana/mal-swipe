@@ -35,8 +35,10 @@ After loading your list, pick a mode:
 
 Use the **JP / EN** switch (on the swipe and results screens) to show Japanese or English titles; English
 falls back to the Japanese title when MAL has none. Long titles are shortened with "..." — click one to see it in full.
+The ☀ / ☾ button switches between light and dark mode (it starts with your system setting and remembers your choice).
 
 ### Find my next watch
+- Only anime that have **finished airing** are included (still-airing and upcoming shows are left out).
 - Choose one or more genres (match **any** or **all** of them). Counts show how many anime on your list have each genre.
 - Swipe through every matching anime: right = want to watch, left = skip. Each card shows a short synopsis; tap for the full one.
 - The **Shortlist** shows everything you swiped right on, with covers and names (click one to open it on MAL, ✕ to remove it).
@@ -60,5 +62,6 @@ falls back to the Japanese title when MAL has none. Long titles are shortened wi
 - `src/components/Home.jsx` — mode picker
 - `src/components/GenrePicker.jsx` — genre selection for "find my next watch"
 - `src/components/PickResults.jsx` — shortlist grid
+- `src/components/Theme.jsx` — light/dark mode toggle
 - `src/components/Title.jsx` — JP/EN title setting and click-to-expand titles
 - `src/useDecisions.js` — keep/discard state, undo, saved to localStorage (one set per mode)

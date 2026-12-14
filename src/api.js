@@ -36,6 +36,9 @@ export const englishTitle = (a) => {
   return en && en !== a.title ? en : '';
 };
 
+/** Has the anime finished airing? (MAL status: finished_airing / currently_airing / not_yet_aired) */
+export const isFinished = (a) => a.status === 'finished_airing';
+
 /** All genre names of an anime. */
 export const genreNames = (a) => (a.genres || []).map(g => g.name);
 

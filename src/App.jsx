@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { getMe, getPlanToWatch, matchesGenres } from './api.js';
+import { getMe, getPlanToWatch, isFinished, matchesGenres } from './api.js';
 import { useDecisions } from './useDecisions.js';
 import Login from './components/Login.jsx';
 import SwipeScreen from './components/SwipeScreen.jsx';
@@ -7,10 +7,11 @@ import Summary from './components/Summary.jsx';
 import Home from './components/Home.jsx';
 import GenrePicker from './components/GenrePicker.jsx';
 import PickResults from './components/PickResults.jsx';
+import ThemeToggle from './components/Theme.jsx';
 
 const PICK_TEXT = {
   keepStamp: 'WATCH', nopeStamp: 'SKIP', keep: 'Want to watch', nope: 'Skip',
-  review: 'Shortlist', results: 'See my shortlist',
+  review: 'Shortlist', results: 'See my shortlist', showKept: true,
   done: n => `You've gone through all ${n} matching anime.`,
   empty: 'Nothing on your list matches those genres.',
   hint: 'Swipe right to add to your shortlist, left to skip. Tap a card for the full synopsis.',
@@ -36,9 +37,11 @@ export default function App() {
   const { decisions, history, ready, decide, undo, toggle, forget, reset } = useDecisions(list?.user);
   // "Find my next watch" mode: its own swipes, plus the chosen genres saved as meta.
   const pick = useDecisions(list?.user, 'pick');
+  // Only anime that have finished airing, so every suggestion can be watched start to finish now.
+  const finishedItems = useMemo(() => (list ? list.items.filter(isFinished) : []), [list]);
   const pickItems = useMemo(
-    () => (list && pick.meta ? list.items.filter(a => matchesGenres(a, pick.meta.genres, pick.meta.matchAll)) : []),
-    [list, pick.meta],
+    () => (pick.meta ? finishedItems.filter(a => matchesGenres(a, pick.meta.genres, pick.meta.matchAll)) : []),
+    [finishedItems, pick.meta],
   );
   const pickedCount = pickItems.filter(a => pick.decisions[a.id] === 'keep').length;
 
@@ -110,7 +113,8 @@ export default function App() {
     content = (
       <Home
         user={user}
-        count={list.items.length}
+        items={list.items}
+        finished={finishedItems}
         sorted={list.items.filter(a => decisions[a.id]).length}
         picked={pickedCount}
         onCleanup={() => setScreen('swipe')}
@@ -120,7 +124,8 @@ export default function App() {
   } else if (screen === 'pick-genres') {
     content = (
       <GenrePicker
-        items={list.items}
+        items={finishedItems}
+        hiddenCount={list.items.length - finishedItems.length}
         initial={pick.meta}
         onStart={startPick}
         onMenu={() => setScreen('home')}
@@ -190,6 +195,8 @@ export default function App() {
   return (
     <>
       {content}
+      {/* Swipe screens have the toggle in their nav bar; everywhere else it floats top-right. */}
+      {screen !== 'swipe' && screen !== 'pick-swipe' && <ThemeToggle floating />}
       {toastMsg && <div className="toast">{toastMsg}</div>}
     </>
   );

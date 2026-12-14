@@ -2,10 +2,11 @@ import { useEffect, useRef } from 'react';
 import SwipeCard from './SwipeCard.jsx';
 import { logoutUrl } from '../api.js';
 import { TitleToggle } from './Title.jsx';
+import ThemeToggle from './Theme.jsx';
 
 const CLEANUP_TEXT = {
   keepStamp: 'KEEP', nopeStamp: 'NOPE', keep: 'Keep', nope: 'Discard',
-  review: 'Review', results: 'See results',
+  review: 'Review', results: 'See results', showKept: false,
   done: n => `You've sorted all ${n} anime.`,
   empty: 'Your Plan to Watch list is empty.',
   hint: 'Drag the card, use the buttons, or ← / → keys. Tap a card for its synopsis.',
@@ -24,6 +25,7 @@ export default function SwipeScreen({
   const remaining = items.filter(a => !decisions[a.id]);
   const visible = remaining.slice(0, 3);
   const doneCount = items.length - remaining.length;
+  const keptCount = items.filter(a => decisions[a.id] === 'keep').length;
 
   // Keyboard: ← discard, → keep, Backspace/Z undo.
   useEffect(() => {
@@ -49,9 +51,13 @@ export default function SwipeScreen({
           <div className="bar"><div style={{ width: `${items.length ? (doneCount / items.length) * 100 : 0}%` }} /></div>
         </div>
         <div className="top-actions">
+          <button className="nav-cta" onClick={onReview} title={text.results}>
+            {text.review}{text.showKept && <span className="badge">{keptCount}</span>}
+          </button>
+          <span className="nav-sep" />
           {onMenu && <button className="link" onClick={onMenu}>Menu</button>}
-          <button className="link" onClick={onReview}>{text.review}</button>
           <a className="link" href={logoutUrl}>Log out</a>
+          <ThemeToggle />
         </div>
       </header>
       <div className="subbar">
