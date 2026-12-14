@@ -1,7 +1,14 @@
 # MAL Swipe
 
-Tinder-style sorter for your MyAnimeList **Plan to Watch** list. Swipe right to keep, left to discard,
-then apply the discards to MAL (remove from list, or mark as Dropped).
+Swipe through your MyAnimeList **Plan to Watch** list, Tinder-style. It has two modes:
+
+- **Find my next watch:** pick the genres you're in the mood for, swipe through the matching anime that
+  have finished airing, and get a shortlist of what to watch next.
+- **Clean up my list:** swipe right to keep and left to discard, then apply the discards on MyAnimeList
+  (remove them from your list, or mark them as Dropped).
+
+It also has light and dark mode, looping background music with a song picker and volume control, and
+works without logging in for public lists (read-only).
 
 React + Vite frontend, tiny zero-dependency Node backend (MAL's API needs OAuth and doesn't allow
 direct browser calls, so the server handles login and proxies requests).
