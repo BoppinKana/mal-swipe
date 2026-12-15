@@ -8,8 +8,8 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     proxy: {
-      '/api': 'https://mal-swipe.netlify.app',
-      '/auth': 'https://mal-swipe.netlify.app',
+      '/api': 'http://localhost:3000',
+      '/auth': 'http://localhost:3000',
     },
   },
 });
