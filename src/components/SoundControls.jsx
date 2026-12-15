@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { getState, selectSong, setVolume, subscribe, toggleMute } from '../audio.js';
+import './SoundControls.css';
 
 /** Song picker + volume slider with a built-in mute button. */
 export default function SoundControls() {

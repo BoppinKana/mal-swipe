@@ -1,0 +1,26 @@
+/* App shell: floating corner controls on screens without a nav bar, loading spinner, toast. */
+.float-controls {
+  position: fixed; top: 14px; right: 16px; z-index: 50; display: flex; align-items: center; gap: 10px;
+}
+/* Icon + music, top-left: the same spot they sit in on the swipe screens' nav bar. */
+.float-left {
+  position: fixed; top: 12px; left: 16px; z-index: 50; display: flex; align-items: center; gap: 20px;
+}
+.spinner {
+  width: 40px; height: 40px; border-radius: 50%; border: 4px solid var(--border); border-top-color: var(--accent);
+  animation: spin .9s linear infinite; margin-bottom: 12px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+  background: var(--panel-2); border: 1px solid var(--border); padding: 10px 16px; border-radius: 12px;
+  box-shadow: 0 10px 30px var(--shadow); z-index: 100; max-width: calc(100% - 32px);
+}
+@media (max-width: 480px) {
+  .float-left { gap: 10px; right: 66px; }
+  .float-left .site-icon { width: 36px; height: 36px; }
+  .float-left .sound { flex: 1; min-width: 0; }
+  .float-left .song-select { flex: 1; min-width: 0; }
+  .float-left .song-select select { max-width: none; width: 100%; }
+}

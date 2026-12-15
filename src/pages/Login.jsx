@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { loginUrl } from '../api.js';
+import './Login.css';
 
 export default function Login({ error, onGuest }) {
   const [name, setName] = useState('');

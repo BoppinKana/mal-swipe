@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { applyChanges, poster } from '../api.js';
-import Title, { TitleToggle, useDisplayTitle } from './Title.jsx';
+import Title, { TitleToggle, useDisplayTitle } from '../components/Title.jsx';
+import './results.css';
+import './Summary.css';
 
 export default function Summary({ user, items, decisions, canEdit, onToggle, onBack, onReset, onApplied, toast }) {
   const displayTitle = useDisplayTitle();

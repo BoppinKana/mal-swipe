@@ -1,17 +1,19 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { getMe, getPlanToWatch, isFinished, logout, matchesGenres } from './api.js';
 import { useDecisions } from './useDecisions.js';
-import Login from './components/Login.jsx';
-import SwipeScreen from './components/SwipeScreen.jsx';
-import Summary from './components/Summary.jsx';
-import Home from './components/Home.jsx';
-import GenrePicker from './components/GenrePicker.jsx';
-import PickResults from './components/PickResults.jsx';
+import Login from './pages/Login.jsx';
+import SwipeScreen from './pages/SwipeScreen.jsx';
+import Summary from './pages/Summary.jsx';
+import Home from './pages/Home.jsx';
+import GenrePicker from './pages/GenrePicker.jsx';
+import PickResults from './pages/PickResults.jsx';
 import ThemeToggle from './components/Theme.jsx';
 import SoundControls from './components/SoundControls.jsx';
 import SiteIcon from './components/SiteIcon.jsx';
+import './App.css';
 
 const PICK_TEXT = {
+  modeLabel: 'Finding your next watch',
   keepStamp: 'WATCH', nopeStamp: 'SKIP', keep: 'Want to watch', nope: 'Skip',
   review: 'Shortlist', results: 'See my shortlist', showKept: true,
   done: n => `You've gone through all ${n} matching anime.`,
@@ -115,7 +117,8 @@ export default function App() {
   }
 
   let content;
-  const user = me ?? { name: list?.user };
+  // No MAL login means a public list opened by username: its 'log out' just picks another user.
+  const user = me ?? { name: list?.user, guest: true };
   if (screen === 'loading' || (list && (!ready || !pick.ready))) {
     content = (
       <section className="screen">
@@ -214,13 +217,19 @@ export default function App() {
   return (
     <>
       {content}
-      {/* Swipe screens have these in their nav bar; everywhere else they float top-right. */}
-      {screen !== 'swipe' && screen !== 'pick-swipe' && <SiteIcon floating />}
+      {/* Swipe screens have these in their nav bar; everywhere else they float in the corners,
+          in the same places: icon + music top-left, theme top-right. */}
       {screen !== 'swipe' && screen !== 'pick-swipe' && (
-        <div className="float-controls">
-          <SoundControls />
-          <ThemeToggle />
-        </div>
+        <>
+          <div className="float-left">
+            {/* Back to the menu from any screen past it. */}
+            <SiteIcon onClick={list && screen !== 'home' && screen !== 'loading' ? () => setScreen('home') : undefined} />
+            <SoundControls />
+          </div>
+          <div className="float-controls">
+            <ThemeToggle />
+          </div>
+        </>
       )}
       {toastMsg && <div className="toast">{toastMsg}</div>}
     </>

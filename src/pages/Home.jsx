@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { poster } from '../api.js';
+import './Home.css';
 
 const withPoster = items => items.filter(a => poster(a));
 
@@ -55,7 +56,7 @@ export default function Home({ user, items, finished, sorted, picked, onCleanup,
         </button>
 
         <div className="home-foot">
-          <button className="link" onClick={onLogout}>Log out</button>
+          <button className="link" onClick={onLogout}>{user.guest ? 'Change user' : 'Log out'}</button>
         </div>
       </div>
     </section>

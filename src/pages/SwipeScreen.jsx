@@ -1,12 +1,14 @@
 import { useEffect, useRef } from 'react';
 import { playSfx } from '../audio.js';
-import SoundControls from './SoundControls.jsx';
-import SiteIcon from './SiteIcon.jsx';
-import SwipeCard from './SwipeCard.jsx';
-import { TitleToggle } from './Title.jsx';
-import ThemeToggle from './Theme.jsx';
+import SoundControls from '../components/SoundControls.jsx';
+import SiteIcon from '../components/SiteIcon.jsx';
+import SwipeCard from '../components/SwipeCard.jsx';
+import { TitleToggle } from '../components/Title.jsx';
+import ThemeToggle from '../components/Theme.jsx';
+import './SwipeScreen.css';
 
 const CLEANUP_TEXT = {
+  modeLabel: 'Cleaning up your list',
   keepStamp: 'KEEP', nopeStamp: 'NOPE', keep: 'Keep', nope: 'Discard',
   review: 'Review', results: 'See results', showKept: false,
   done: n => `You've sorted all ${n} anime.`,
@@ -53,11 +55,7 @@ export default function SwipeScreen({
     <section className="screen swipe-screen">
       <header className="topbar">
         <div className="nav-left">
-          <SiteIcon />
-          <div className="who">
-            {user.picture && <img src={user.picture} alt="" />}
-            <span>{user.name}</span>
-          </div>
+          <SiteIcon onClick={onMenu} />
           <SoundControls />
         </div>
         <div className="progress">
@@ -69,13 +67,16 @@ export default function SwipeScreen({
             {text.review}{text.showKept && <span className="badge">{keptCount}</span>}
           </button>
           <span className="nav-sep" />
-          {onMenu && <button className="link" onClick={onMenu}>Menu</button>}
-          <button className="link" onClick={onLogout}>Log out</button>
+          <div className="who nav-who" title={user.name}>
+            {user.picture && <img src={user.picture} alt="" />}
+            <span>{user.name}</span>
+          </div>
+          <button className="link" onClick={onLogout}>{user.guest ? 'Change user' : 'Log out'}</button>
           <ThemeToggle />
         </div>
       </header>
       <div className="subbar">
-        <span className="subtitle muted small">{subtitle}</span>
+        <span className="subtitle muted small" title={subtitle}>{subtitle}</span>
         <TitleToggle />
       </div>
 
@@ -110,6 +111,10 @@ export default function SwipeScreen({
           disabled={!history.length} onClick={onUndo}>↶</button>
         <button className="round keep" title={`${text.keep} (→)`} aria-label={text.keep}
           disabled={!visible.length} onClick={() => topCard.current?.swipe('right')}>♥</button>
+      </div>
+      {/* Which mode you're in, right under the buttons. */}
+      <div className="swipe-foot">
+        <span className="mode-banner"><span aria-hidden="true">{text.modeIcon}</span> {text.modeLabel}</span>
       </div>
       <p className="hint muted">{text.hint}</p>
     </section>

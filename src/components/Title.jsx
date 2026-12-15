@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { englishTitle } from '../api.js';
+import './Title.css';
 
 export const TITLE_MAX = 40; // characters shown before a title is cut off with "..."
 

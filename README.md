@@ -71,14 +71,21 @@ The ☀ / ☾ button switches between light and dark mode (it starts with your s
 
 - `server.js` — OAuth (PKCE) login, MAL API proxy, serves the production build
 - `src/App.jsx` — screens and data loading
-- `src/components/SwipeCard.jsx` — draggable card + swipe physics
-- `src/components/SwipeScreen.jsx` — card stack, buttons, keyboard shortcuts
-- `src/components/Summary.jsx` — results, apply to MAL, export
-- `src/components/Home.jsx` — mode picker
-- `src/components/GenrePicker.jsx` — genre selection for "find my next watch"
-- `src/components/PickResults.jsx` — shortlist grid
+- `src/pages/` — one file per screen:
+  - `Login.jsx` — MAL login or public username
+  - `Home.jsx` — mode picker
+  - `SwipeScreen.jsx` — card stack, buttons, keyboard shortcuts
+  - `Summary.jsx` — clean-up results, apply to MAL, export
+  - `GenrePicker.jsx` — genre selection for "find my next watch"
+  - `PickResults.jsx` — shortlist grid
+- `src/components/` — pieces used by the pages:
+  - `SwipeCard.jsx` — draggable card + swipe physics
+  - `SoundControls.jsx` — song picker + volume/mute
+  - `SiteIcon.jsx` — top-left icon (button back to the menu)
+  - `Theme.jsx` — light/dark mode toggle
+  - `Title.jsx` — JP/EN title setting and click-to-expand titles
+- Styles: `src/global.css` holds the theme colours, base styles, buttons and anything shared;
+  every page and component imports its own `.css` file with the same name
+  (`src/pages/results.css` is shared by the two results pages).
 - `src/audio.js` — background music (seamless loops) and sound effects
-- `src/components/SoundControls.jsx` — song picker + volume/mute
-- `src/components/Theme.jsx` — light/dark mode toggle
-- `src/components/Title.jsx` — JP/EN title setting and click-to-expand titles
 - `src/useDecisions.js` — keep/discard state, undo, saved to localStorage (one set per mode)

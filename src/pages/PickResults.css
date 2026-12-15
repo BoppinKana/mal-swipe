@@ -1,0 +1,22 @@
+.pick-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px;
+}
+.pick-card { position: relative; }
+.pick-card { display: flex; flex-direction: column; gap: 6px; }
+.pick-card .cover {
+  display: block; position: relative; aspect-ratio: 2 / 3; border-radius: 12px; overflow: hidden; background: var(--panel-2);
+  box-shadow: 0 8px 20px var(--shadow); transition: transform .15s;
+}
+.pick-card .cover:hover { transform: translateY(-3px); }
+.pick-card img, .pick-card .no-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pick-card .cover .chip { color: #fff; position: absolute; left: 8px; bottom: 8px; }
+.pick-card .name { font-weight: 600; font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
+.pick-card .remove {
+  position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: 50%;
+  border: 0; background: rgba(0,0,0,.65); color: #fff; cursor: pointer; font-size: 13px;
+  opacity: 0; transition: opacity .15s;
+}
+.pick-card:hover .remove, .pick-card .remove:focus-visible { opacity: 1; }
+@media (hover: none) { .pick-card .remove { opacity: 1; } }
+@media (max-width: 480px) { .pick-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; } }

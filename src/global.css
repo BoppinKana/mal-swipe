@@ -1,0 +1,114 @@
+/* Shared across the whole app: theme colours, base styles, buttons, and pieces several screens use.
+   Each page and component has its own .css file next to it for everything else. */
+
+:root, [data-theme="dark"] {
+  --bg: #121110;
+  --panel: #1c1a18;
+  --panel-2: #272421;
+  --border: #36312c;
+  --border-hover: #5a5048;
+  --text: #f3efea;
+  --muted: #a69d93;
+  --accent: #ff8c1a;          /* text, outlines, progress */
+  --accent-strong: #ff6f0f;   /* filled buttons (white text) */
+  --accent-strong-hover: #ff8526;
+  --accent-soft: rgba(255,111,15,.2);
+  --glow: #3a2414;
+  --nav-bg: rgba(18,17,16,.82);
+  --keep: #2ecc71;
+  --nope: #ff4d6d;
+  --undo: #f5c542;
+  --shadow: rgba(0,0,0,.45);
+  --radius: 18px;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #f7f4f0;
+  --panel: #ffffff;
+  --panel-2: #f1ece6;
+  --border: #e3dcd3;
+  --border-hover: #c9bdb0;
+  --text: #1f1a15;
+  --muted: #6e655b;
+  --accent: #f06000;
+  --accent-strong: #ff6a00;
+  --accent-strong-hover: #ff7d1f;
+  --accent-soft: rgba(255,106,0,.16);
+  --glow: #ffe2cc;
+  --nav-bg: rgba(255,255,255,.85);
+  --keep: #1e9e55;
+  --nope: #e0344f;
+  --undo: #c99400;
+  --shadow: rgba(60,40,20,.18);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: radial-gradient(1200px 600px at 50% -10%, var(--glow) 0%, var(--bg) 60%) fixed var(--bg);
+  color: var(--text);
+  transition: background-color .2s, color .2s;
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.accent { color: var(--accent); }
+.error { color: var(--nope); margin: 0; }
+.keep-text { color: var(--keep); }
+.nope-text { color: var(--nope); }
+
+.screen {
+  min-height: 100dvh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 16px;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  appearance: none; border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+  padding: 10px 16px; border-radius: 12px; font: inherit; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+}
+.btn:hover:not(:disabled) { border-color: var(--border-hover); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn-primary { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; font-weight: 600; }
+.btn-primary:hover:not(:disabled) { background: var(--accent-strong-hover); border-color: var(--accent-strong-hover); }
+.btn-danger { background: #b42840; border-color: #b42840; color: #fff; font-weight: 600; }
+.link {
+  background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit;
+  padding: 6px 10px; border-radius: 10px; text-decoration: none; white-space: nowrap;
+}
+.link:hover { color: var(--text); background: var(--panel-2); }
+
+/* Hover: everything clickable grows slightly so it reads as a button. */
+.btn, .link, .round, .mode-card, .genre, .icon-btn, .nav-cta,
+.match-mode button, .title-lang button {
+  transition: transform .15s ease, background-color .15s, border-color .15s, color .15s, box-shadow .15s;
+}
+.btn:hover:not(:disabled), .link:hover, .icon-btn:hover, .nav-cta:hover,
+.genre:hover, .match-mode button:hover, .title-lang button:hover { transform: scale(1.05); }
+.mode-card:hover { transform: scale(1.02); }
+.round:hover:not(:disabled) { transform: scale(1.08); }
+.btn:active:not(:disabled), .link:active, .icon-btn:active, .nav-cta:active, .genre:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+  .btn, .link, .round, .mode-card, .genre, .icon-btn, .nav-cta,
+  .match-mode button, .title-lang button { transition: none; transform: none !important; }
+}
+
+.icon-btn {
+  width: 38px; height: 38px; flex: none; display: inline-grid; place-items: center;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+  color: var(--text); font-size: 17px; cursor: pointer; padding: 0;
+}
+.icon-btn:hover { border-color: var(--border-hover); }
+.screen:not(.swipe-screen) { padding-top: 72px; }
+
+.who { display: flex; align-items: center; gap: 10px; font-weight: 600; min-width: 0; }
+.who img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex: none; }
+.who span { font-size: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip {
+  font-size: 12px; padding: 3px 8px; border-radius: 999px;
+  background: rgba(255,255,255,.14); backdrop-filter: blur(6px);
+}
+.chip.score { background: rgba(255,111,15,.85); color: #fff; font-weight: 600; }

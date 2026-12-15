@@ -1,0 +1,11 @@
+/* Layout shared by the results pages: Summary (clean-up) and PickResults (shortlist). */
+.summary-screen { justify-content: flex-start; padding-top: 64px; }
+.summary { width: 100%; max-width: 820px; display: flex; flex-direction: column; gap: 14px; }
+.summary h2 { margin: 8px 0 0; }
+.summary p { margin: 0; }
+.col { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; min-width: 0; }
+.col h3 { margin: 0 0 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.results-head h2 { margin: 0 !important; }

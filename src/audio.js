@@ -9,7 +9,9 @@ const KEYS = { song: 'malswipe:song', volume: 'malswipe:volume', muted: 'malswip
 const SFX = { pop: '/sounds/Bubble_Pop.wav' };
 // Sound effects don't follow the music volume (so they stay audible with quiet music), only mute.
 // They're boosted and then run through a limiter, which makes them louder without distorting.
-const SFX_BOOST = 1.0;
+const SFX_BOOST = 0.2;
+// Music is played at this fraction of full volume when the slider is at max, so it stays background-level.
+const MUSIC_MAX = 0.6;
 const SFX_START = { pop: 0.12 }; // seconds of silence at the start of the file to skip, so it plays instantly
 
 const saved = (key, fallback) => {
@@ -33,7 +35,7 @@ export const subscribe = fn => { listeners.add(fn); return () => listeners.delet
 export const getState = () => state;
 
 // ---- audio graph ----
-//   music → master gain (volume slider / mute) → speakers
+//   music → master gain (volume slider × MUSIC_MAX / mute) → speakers
 //   effects → sfx gain (boost) → limiter → speakers
 let ctx, master, sfxOut;
 function context() {
@@ -56,7 +58,7 @@ function context() {
   }
   return ctx;
 }
-const level = () => (state.muted ? 0 : state.volume);
+const level = () => (state.muted ? 0 : state.volume * MUSIC_MAX);
 function applyLevel() {
   if (master) master.gain.setTargetAtTime(level(), ctx.currentTime, 0.03);
 }

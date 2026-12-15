@@ -1,0 +1,43 @@
+.picker-screen {justify-content: flex-start; padding-top: 64px; }
+.picker { width: 100%; max-width: 720px; display: flex; flex-direction: column; gap: 14px; }
+.picker p { margin: 0; }
+.picker-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.picker-head h2 { margin: 0; }
+.match-mode {
+  display: inline-flex; align-self: flex-start; background: var(--panel); border: 1px solid var(--border);
+  border-radius: 12px; padding: 3px;
+}
+.match-mode button {
+  background: none; border: 0; color: var(--muted); font: inherit; font-size: 13px;
+  padding: 6px 12px; border-radius: 9px; cursor: pointer;
+}
+.match-mode button.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.genre-search { position: relative; }
+.genre-search input {
+  width: 100%; box-sizing: border-box; background: var(--panel); border: 1px solid var(--border);
+  color: var(--text); font: inherit; font-size: 14px; padding: 9px 36px 9px 14px; border-radius: 12px;
+}
+.genre-search input::placeholder { color: var(--muted); }
+.genre-search input:hover { border-color: var(--border-hover); }
+.genre-search input:focus { outline: none; border-color: var(--accent); }
+.genre-search input::-webkit-search-cancel-button { display: none; }
+.genre-search-clear {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  background: none; border: 0; color: var(--muted); font-size: 20px; line-height: 1;
+  padding: 4px 8px; border-radius: 8px; cursor: pointer;
+}
+.genre-search-clear:hover { color: var(--text); }
+.genre-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.genre {
+  background: var(--panel); border: 1px solid var(--border); color: var(--text); font: inherit; font-size: 14px;
+  padding: 7px 12px; border-radius: 999px; cursor: pointer; 
+}
+.genre:hover { border-color: var(--border-hover); }
+.genre .count { color: var(--muted); font-size: 12px; margin-left: 2px; }
+.genre.on { background: var(--accent-soft); border-color: var(--accent); }
+.genre.on .count { color: var(--accent); }
+.picker-foot {
+  position: sticky; bottom: 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 14px 0; background: linear-gradient(to top, var(--bg) 70%, transparent);
+}
+.picker-foot .btn { margin-left: auto; }

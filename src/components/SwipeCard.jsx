@@ -1,6 +1,7 @@
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 import { poster, shortSynopsis } from '../api.js';
 import Title, { useDisplayTitle } from './Title.jsx';
+import './SwipeCard.css';
 
 const SWIPE_DISTANCE = 110; // px dragged before a release counts as a swipe
 const FLICK_SPEED = 0.6;    // px/ms — a fast flick also counts
@@ -106,6 +107,7 @@ const SwipeCard = forwardRef(function SwipeCard({ anime, depth, onDecide, labels
       <div className="stamp keep" style={{ opacity: Math.max(0, lean) }}>{labels?.keep || 'KEEP'}</div>
       <div className="stamp nope" style={{ opacity: Math.max(0, -lean) }}>{labels?.nope || 'NOPE'}</div>
       <div className="shade" />
+      {depth === 0 && <span className="synopsis-tag" aria-hidden="true">ⓘ Tap for synopsis</span>}
       <div className="info">
         <Title as="h2" anime={anime} />
         <div className="chips">

@@ -1,5 +1,7 @@
 import { poster } from '../api.js';
-import Title, { TitleToggle, useDisplayTitle } from './Title.jsx';
+import Title, { TitleToggle, useDisplayTitle } from '../components/Title.jsx';
+import './results.css';
+import './PickResults.css';
 
 /** The shortlist: every anime swiped right in "find my next watch" mode. */
 export default function PickResults({ items, decisions, history, selection, onRemove, onBack, onGenres, onRestart, onMenu, toast }) {

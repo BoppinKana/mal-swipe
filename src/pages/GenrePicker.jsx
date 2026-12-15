@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { genreNames, matchesGenres } from '../api.js';
+import './GenrePicker.css';
 
 /** Choose which genres to look through. `initial` is the last selection ({ genres, matchAll }). */
 export default function GenrePicker({ items, hiddenCount = 0, initial, onStart, onMenu }) {
