@@ -9,7 +9,7 @@ const KEYS = { song: 'malswipe:song', volume: 'malswipe:volume', muted: 'malswip
 const SFX = { pop: '/sounds/Bubble_Pop.wav' };
 // Sound effects don't follow the music volume (so they stay audible with quiet music), only mute.
 // They're boosted and then run through a limiter, which makes them louder without distorting.
-const SFX_BOOST = 1.2;
+const SFX_BOOST = 1.0;
 const SFX_START = { pop: 0.12 }; // seconds of silence at the start of the file to skip, so it plays instantly
 
 const saved = (key, fallback) => {
